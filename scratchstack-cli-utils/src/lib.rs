@@ -17,6 +17,8 @@
 )]
 #![cfg_attr(doc, feature(doc_cfg))]
 
+use scratchstack_hakari as _;
+
 use std::{fmt::Display, str::FromStr};
 
 /// AWS CLI shorthand notation shapes.

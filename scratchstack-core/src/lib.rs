@@ -50,6 +50,8 @@
 
 pub(crate) mod constants;
 
+use scratchstack_hakari as _;
+
 /// Logging macros for records that may expose request material, gated per calling crate.
 #[macro_use]
 pub mod macros;

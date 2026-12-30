@@ -2882,7 +2882,6 @@ dependencies = [
  "chrono",
  "clap",
  "regex",
- "scratchstack-cli-utils",
  "scratchstack-core",
  "scratchstack-hakari",
  "scratchstack-shapegen",

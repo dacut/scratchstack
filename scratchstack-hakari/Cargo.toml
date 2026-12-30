@@ -8,6 +8,9 @@ version.workspace = true
 edition.workspace = true
 description = "Scratchstack build optimization hack package (Hakari)"
 
+[lints.cargo]
+unused_dependencies = "allow"
+
 # The parts of the file between the BEGIN HAKARI SECTION and END HAKARI SECTION comments
 # are managed by hakari.
 

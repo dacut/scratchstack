@@ -20,6 +20,8 @@
 #[cfg(not(any(feature = "iam", feature = "sts")))]
 compile_error!("At least one service feature must be enabled; available features: iam, sts");
 
+use scratchstack_hakari as _;
+
 use {
     clap::Parser,
     futures::future::{BoxFuture, try_join_all},

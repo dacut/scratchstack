@@ -19,6 +19,8 @@
 
 #![allow(missing_docs)]
 
+use scratchstack_hakari as _;
+
 /// The actions callable on the conformance service.
 pub mod action {
     include!(concat!(env!("OUT_DIR"), "/action.rs"));

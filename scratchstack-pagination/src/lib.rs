@@ -21,6 +21,8 @@
 //! key structure. Under the hood, this crate uses the
 //! [Postcard](https://docs.rs/postcard/latest/postcard/) serialization library.
 
+use scratchstack_hakari as _;
+
 use {
     aes_gcm::{AeadCore, AeadInOut as _, Aes256Gcm, KeyInit as _, Nonce, aead::common::Generate as _},
     anyhow::anyhow,

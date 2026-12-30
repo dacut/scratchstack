@@ -21,6 +21,8 @@
 )]
 #![cfg_attr(doc, feature(doc_cfg))]
 
+use scratchstack_hakari as _;
+
 pub mod authz;
 pub mod constants;
 mod descriptor;
