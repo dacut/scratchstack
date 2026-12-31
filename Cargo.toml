@@ -85,8 +85,8 @@ log = "0.4"
 lru = "0.18"
 pct-str = "3.0"
 postcard = "1.1"
-postgresql_commands = "0.21"
-postgresql_embedded = { version = "0.21", default-features = false }
+postgresql_commands = "0.22"
+postgresql_embedded = { version = "0.22", default-features = false }
 pretty_assertions = "1.4"
 prettyplease = "0.3"
 proc-macro2 = "1.0"
