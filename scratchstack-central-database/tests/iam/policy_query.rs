@@ -295,8 +295,8 @@ pub async fn test_list_policies_local(pool: &sqlx::PgPool) {
     tx.rollback().await.expect("Failed to rollback transaction");
 
     let names: Vec<String> = resp.policies.iter().filter_map(|p| p.policy_name.clone()).collect();
-    assert!(names.contains(&"TestPolicy".to_string()), "Expected TestPolicy in local list: {names:?}");
-    assert!(names.contains(&"Example-Managed-Policy-1".to_string()), "Expected Example-Managed-Policy-1: {names:?}");
+    assert!(names.iter().any(|i| i == "TestPolicy"), "Expected TestPolicy in local list: {names:?}");
+    assert!(names.iter().any(|i| i == "Example-Managed-Policy-1"), "Expected Example-Managed-Policy-1: {names:?}");
     assert!(names.iter().all(|n| n != "AwsOwnedDelVersion"), "AwsOwnedDelVersion should not be local for this account");
 }
 
@@ -314,7 +314,7 @@ pub async fn test_list_policies_aws(pool: &sqlx::PgPool) {
     tx.rollback().await.expect("Failed to rollback transaction");
 
     let names: Vec<String> = resp.policies.iter().filter_map(|p| p.policy_name.clone()).collect();
-    assert!(names.contains(&"AwsOwnedDelVersion".to_string()), "Expected AwsOwnedDelVersion in AWS-scope: {names:?}");
+    assert!(names.iter().any(|i| i == "AwsOwnedDelVersion"), "Expected AwsOwnedDelVersion in AWS-scope: {names:?}");
     assert!(names.iter().all(|n| n != "TestPolicy"), "TestPolicy is customer-managed and must not appear");
 }
 
@@ -332,8 +332,8 @@ pub async fn test_list_policies_all(pool: &sqlx::PgPool) {
     tx.rollback().await.expect("Failed to rollback transaction");
 
     let names: Vec<String> = resp.policies.iter().filter_map(|p| p.policy_name.clone()).collect();
-    assert!(names.contains(&"TestPolicy".to_string()));
-    assert!(names.contains(&"AwsOwnedDelVersion".to_string()));
+    assert!(names.iter().any(|i| i == "TestPolicy"));
+    assert!(names.iter().any(|i| i == "AwsOwnedDelVersion"));
 }
 
 pub async fn test_list_policies_path_prefix(pool: &sqlx::PgPool) {
@@ -351,8 +351,8 @@ pub async fn test_list_policies_path_prefix(pool: &sqlx::PgPool) {
     tx.rollback().await.expect("Failed to rollback transaction");
 
     let names: Vec<String> = resp.policies.iter().filter_map(|p| p.policy_name.clone()).collect();
-    assert!(names.contains(&"PathPolicy".to_string()), "Expected PathPolicy: {names:?}");
-    assert!(names.contains(&"PathDelVersion".to_string()), "Expected PathDelVersion: {names:?}");
+    assert!(names.iter().any(|i| i == "PathPolicy"), "Expected PathPolicy: {names:?}");
+    assert!(names.iter().any(|i| i == "PathDelVersion"), "Expected PathDelVersion: {names:?}");
     for policy in &resp.policies {
         assert_eq!(policy.path.as_deref(), Some("/engineering/"));
     }
@@ -384,10 +384,10 @@ pub async fn test_list_policies_only_attached(pool: &sqlx::PgPool) {
     tx.rollback().await.expect("Failed to rollback transaction");
     let names: Vec<String> = resp.policies.iter().filter_map(|p| p.policy_name.clone()).collect();
     assert!(
-        names.contains(&"Example-Managed-Policy-1".to_string()),
+        names.iter().any(|i| i == "Example-Managed-Policy-1"),
         "Expected Example-Managed-Policy-1 via in-account group/role attachments: {names:?}"
     );
-    assert!(!names.contains(&"TestPolicy".to_string()), "TestPolicy is not attached and should not appear");
+    assert!(!names.iter().any(|i| i == "TestPolicy"), "TestPolicy is not attached and should not appear");
 
     // Negative case: a policy with only a cross-account attachment must not leak. All writes and
     // the read happen in the same transaction so nothing persists into later tests.
@@ -444,7 +444,7 @@ pub async fn test_list_policies_only_attached(pool: &sqlx::PgPool) {
     tx.rollback().await.expect("Failed to rollback transaction");
     let names: Vec<String> = resp.policies.iter().filter_map(|p| p.policy_name.clone()).collect();
     assert!(
-        !names.contains(&"CrossAttachOnly".to_string()),
+        !names.iter().any(|i| i == "CrossAttachOnly"),
         "CrossAttachOnly is only attached cross-account and must not appear from 123456789012's \
          view: {names:?}"
     );
@@ -467,11 +467,11 @@ pub async fn test_list_policies_usage_filter_pb(pool: &sqlx::PgPool) {
     tx.rollback().await.expect("Failed to rollback transaction");
 
     let names: Vec<String> = resp.policies.iter().filter_map(|p| p.policy_name.clone()).collect();
-    assert!(names.contains(&"Example-Managed-Policy-1".to_string()), "Expected Example-Managed-Policy-1: {names:?}");
+    assert!(names.iter().any(|i| i == "Example-Managed-Policy-1"), "Expected Example-Managed-Policy-1: {names:?}");
 
     // TestPolicy is unattached and not used as a permissions boundary, so it should not appear.
     assert!(
-        !names.contains(&"TestPolicy".to_string()),
+        !names.iter().any(|i| i == "TestPolicy"),
         "TestPolicy is not used as a permissions boundary and should not appear"
     );
 }
@@ -494,11 +494,11 @@ pub async fn test_list_policies_usage_filter_permissions_policy(pool: &sqlx::PgP
 
     let names: Vec<String> = resp.policies.iter().filter_map(|p| p.policy_name.clone()).collect();
     assert!(
-        names.contains(&"Example-Managed-Policy-1".to_string()),
+        names.iter().any(|i| i == "Example-Managed-Policy-1"),
         "Expected Example-Managed-Policy-1 under PermissionsPolicy filter: {names:?}"
     );
     assert!(
-        !names.contains(&"TestPolicy".to_string()),
+        !names.iter().any(|i| i == "TestPolicy"),
         "TestPolicy is not attached and must not appear under PermissionsPolicy filter"
     );
 }
@@ -687,8 +687,8 @@ pub async fn test_list_entities_for_policy_pb_filter(pool: &sqlx::PgPool) {
     assert!(resp.policy_roles.is_empty(), "No role uses Example-Managed-Policy-1 as PB at this point");
 
     let user_names: Vec<String> = resp.policy_users.iter().filter_map(|u| u.user_name.clone()).collect();
-    assert!(user_names.contains(&"dave".to_string()), "Expected dave in PB users: {user_names:?}");
-    assert!(user_names.contains(&"Example-User-1".to_string()), "Expected Example-User-1 in PB users: {user_names:?}");
+    assert!(user_names.iter().any(|i| i == "dave"), "Expected dave in PB users: {user_names:?}");
+    assert!(user_names.iter().any(|i| i == "Example-User-1"), "Expected Example-User-1 in PB users: {user_names:?}");
 }
 
 /// Walk the cross-section marker pagination path: Example-Managed-Policy-1 is carried by a group
