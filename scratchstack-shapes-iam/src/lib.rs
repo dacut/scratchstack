@@ -16,7 +16,7 @@
 )]
 #![cfg_attr(doc, feature(doc_cfg))]
 
-use anyhow::{Result as AnyResult, bail};
+use scratchstack_hakari as _;
 
 /// The actions (operation names) callable on this service, and the API version.
 pub mod action;
@@ -30,41 +30,38 @@ pub mod operation;
 /// General types used in the API.
 pub mod types;
 
-/// Validate that the given marker is valid.
-pub fn validate_marker(marker: impl AsRef<str>) -> AnyResult<()> {
+/// Indicate whether the specified marker is valid.
+pub(crate) fn is_marker_valid(marker: impl AsRef<str>) -> bool {
     let marker = marker.as_ref();
-
-    if marker.is_empty() || !marker.chars().all(|c| c >= '\x20' && c <= '\u{ff}') {
-        bail!("marker must be at least 1 character long and must contain characters in the range \\x20 to \\xFF");
-    }
-
-    Ok(())
+    !marker.is_empty() && marker.chars().all(|c| c >= '\x20' && c <= '\u{ff}')
 }
 
-/// Validate that the given `max_items` value is valid.
+/// Indicate whether the given `max_items` value is valid.
 ///
 /// `max_items` must be between 1 and 1000 inclusive.
-pub fn validate_max_items(max_items: usize) -> AnyResult<()> {
-    if max_items == 0 || max_items > 1000 {
-        bail!("max_items must be between 1 and 1000 inclusive");
-    }
-
-    Ok(())
+pub(crate) fn is_max_items_valid(max_items: usize) -> bool {
+    max_items > 0 && max_items <= 1000
 }
 
 /// Parse and validate a marker field for pagination for Clap.
 #[cfg(feature = "clap")]
 pub fn clap_parse_marker(marker: &str) -> Result<String, String> {
-    validate_marker(marker).map_err(|e| format!("Invalid marker: {e}"))?;
-    Ok(marker.to_owned())
+    if !is_marker_valid(marker) {
+        Err("Invalid marker".to_string())
+    } else {
+        Ok(marker.to_owned())
+    }
 }
 
 /// Parse and validate a `max_items` field for Clap.
 #[cfg(feature = "clap")]
 pub fn clap_parse_max_items(max_items: &str) -> Result<usize, String> {
     let max_items = max_items.parse().map_err(|e| format!("max_items must be a valid integer: {e}"))?;
-    validate_max_items(max_items).map_err(|e| format!("Invalid max_items: {e}"))?;
-    Ok(max_items)
+    if !is_max_items_valid(max_items) {
+        Err("Invalid max_items".to_string())
+    } else {
+        Ok(max_items)
+    }
 }
 
 #[cfg(test)]

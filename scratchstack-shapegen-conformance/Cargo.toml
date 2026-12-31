@@ -12,7 +12,6 @@ version.workspace = true
 
 [features]
 default = ["clap"]
-clap = ["dep:clap", "dep:scratchstack-cli-utils"]
 
 [build-dependencies]
 anyhow.workspace = true
@@ -23,7 +22,6 @@ bon.workspace = true
 chrono = { workspace = true, features = ["serde"] }
 clap = { workspace = true, optional = true, features = ["derive"] }
 regex.workspace = true
-scratchstack-cli-utils = { workspace = true, optional = true }
 scratchstack-core.workspace = true
 scratchstack-hakari.workspace = true
 serde = { workspace = true, features = ["derive"] }

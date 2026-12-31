@@ -152,6 +152,8 @@
 )]
 #![cfg_attr(doc, feature(doc_cfg))]
 
+use scratchstack_hakari as _;
+
 #[cfg(feature = "axum")]
 mod axum_layer;
 mod body;

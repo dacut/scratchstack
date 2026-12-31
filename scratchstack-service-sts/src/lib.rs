@@ -18,6 +18,8 @@ pub(crate) mod constants;
 pub(crate) mod operations;
 pub(crate) mod service;
 
+use scratchstack_hakari as _;
+
 use {
     crate::{constants::*, service::serve_request},
     scratchstack_core::axum::Router,

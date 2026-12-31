@@ -93,6 +93,8 @@
 )]
 #![cfg_attr(doc, feature(doc_cfg))]
 
+use scratchstack_hakari as _;
+
 #[macro_use]
 extern crate scratchstack_core;
 

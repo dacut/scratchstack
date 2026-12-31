@@ -25,6 +25,8 @@
 )]
 #![cfg_attr(doc, feature(doc_cfg))]
 
+use scratchstack_hakari as _;
+
 mod arn;
 mod error;
 pub use {arn::*, error::*};

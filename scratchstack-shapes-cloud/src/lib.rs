@@ -16,6 +16,8 @@
 )]
 #![cfg_attr(doc, feature(doc_cfg))]
 
+use scratchstack_hakari as _;
+
 /// The actions (operation names) callable on this service, and the API version.
 pub mod action {
     include!(concat!(env!("OUT_DIR"), "/action.rs"));

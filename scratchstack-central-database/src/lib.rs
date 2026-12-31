@@ -12,6 +12,8 @@
 )]
 #![cfg_attr(doc, feature(doc_cfg))]
 
+use scratchstack_hakari as _;
+
 use {
     pct_str::{PctString, UriReserved},
     scratchstack_core::RequestId,

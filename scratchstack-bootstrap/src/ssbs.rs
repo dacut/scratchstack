@@ -12,6 +12,8 @@
 )]
 #![cfg_attr(doc, feature(doc_cfg))]
 
+use scratchstack_hakari as _;
+
 mod account;
 mod cloud;
 mod error;

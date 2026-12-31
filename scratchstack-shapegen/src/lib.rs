@@ -1,4 +1,7 @@
 //! Rust code generation library for Smithy shape models.
+
+use scratchstack_hakari as _;
+
 use proc_macro2::TokenStream;
 
 /// Primitive Smithy types.

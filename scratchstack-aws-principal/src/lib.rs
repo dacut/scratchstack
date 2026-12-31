@@ -35,6 +35,8 @@
 )]
 #![cfg_attr(doc, feature(doc_cfg))]
 
+use scratchstack_hakari as _;
+
 mod assumed_role;
 mod error;
 mod federated_user;

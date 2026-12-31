@@ -20,6 +20,8 @@ pub(crate) mod role;
 pub(crate) mod service;
 pub(crate) mod user;
 
+use scratchstack_hakari as _;
+
 use {
     crate::{constants::*, service::serve_request},
     scratchstack_core::axum::Router,

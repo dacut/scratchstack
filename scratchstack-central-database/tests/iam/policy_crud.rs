@@ -933,8 +933,8 @@ pub async fn test_untag_policy_simple(pool: &sqlx::PgPool) {
     tx.rollback().await.expect("Failed to rollback transaction");
 
     let keys: Vec<String> = resp.policy.unwrap().tags.iter().map(|t| t.key.clone()).collect();
-    assert!(!keys.contains(&"Owner".to_string()), "Owner tag should have been removed");
-    assert!(keys.contains(&"Env".to_string()), "Env tag should still be present");
+    assert!(!keys.iter().any(|i| i == "Owner"), "Owner tag should have been removed");
+    assert!(keys.iter().any(|i| i == "Env"), "Env tag should still be present");
 }
 
 pub async fn test_untag_policy_empty(pool: &sqlx::PgPool) {
